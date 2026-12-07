@@ -27,3 +27,8 @@ Lean answers: only the sections the question needs. Programs get Program + Outpu
 
 ## v9
 Paper choices (plain white, ruled, squared, dotted), page size (A4/Letter), optional page border, 8 handwriting fonts loaded on demand, 4 ink colours and natural variation. No institute or personal details are prefilled; the watermark falls back to the student name.
+
+## How to use
+1. Open the site and enter your subject and question.
+2. Add your Groq API key when asked.
+3. Generate the exam-style answer with diagrams.
