@@ -32,3 +32,8 @@ Paper choices (plain white, ruled, squared, dotted), page size (A4/Letter), opti
 1. Open the site and enter your subject and question.
 2. Add your Groq API key when asked.
 3. Generate the exam-style answer with diagrams.
+
+## How to use
+1. Open the site and enter your subject and question.
+2. Add your Groq API key when asked.
+3. Generate the exam-style answer with diagrams.
