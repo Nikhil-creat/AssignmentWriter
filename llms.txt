@@ -1,0 +1,7 @@
+# Sheetstudio
+
+> Free exam answer writer for JNTUH B.Tech students. Bring your own API key.
+
+- [Home](https://nikhil-creat.github.io/AssignmentWriter/): features and FAQ
+- [Studio](https://nikhil-creat.github.io/AssignmentWriter/studio/): generate and print answers
+- [Source](https://github.com/Nikhil-creat/AssignmentWriter)
