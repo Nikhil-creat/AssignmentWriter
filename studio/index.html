@@ -74,7 +74,7 @@ mark.name{background:#fde68a;color:#78350f;padding:0 2px;border-radius:3px;font-
 <nav><div class="pillnav"><a href="./" aria-label="Home"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M 256 256 L 128 256 L 0 128 L 128 128 Z"/><path d="M 256 128 L 128 128 L 0 0 L 128 0 Z"/></svg></a>
 <a class="lk" href="./">Home</a><a class="lk" href="https://console.groq.com/keys" target="_blank" rel="noopener">Free key</a><button class="btn btn-ghost sm" id="b-theme" type="button" aria-label="Toggle dark mode">◐</button><button class="pill" id="b-print" type="button">Export PDF</button></div></nav>
 <div class="app"><aside id="sidebar">
-<div class="brand"><nav aria-label="Breadcrumb" style="font-size:.8rem"><a href="./">Home</a> / <span aria-current="page">Studio</span></nav><h1>Studio</h1><p>JNTUH-style answers, diagrams and print-ready sheets.</p></div>
+<div class="brand"><p class="crumb"><a href="./">Home</a> / <span aria-current="page">Studio</span></p><h1>Studio</h1><p>JNTUH-style answers, diagrams and print-ready sheets.</p></div>
 <div class="card"><h2>Paper &amp; handwriting</h2>
 <div class="row"><div><label class="field-label">Paper</label><select id="s-paper"><option value="plain">Plain white</option><option value="ruled">Ruled (lined)</option><option value="grid">Squared (checked)</option><option value="dots">Dotted</option></select></div>
 <div><label class="field-label">Page size</label><select id="s-size"><option value="A4">A4</option><option value="Letter">Letter</option></select></div></div>
@@ -109,14 +109,14 @@ mark.name{background:#fde68a;color:#78350f;padding:0 2px;border-radius:3px;font-
 <button class="seg" id="b-diag" type="button">+ Mermaid diagram</button><span class="stats" id="stats"></span></div>
 <div class="tabs"><button class="seg on" data-v="edit" type="button">Edit</button><button class="seg" data-v="prev" type="button">Preview</button></div>
 <div class="panels" id="panels" data-v="edit"><div class="panel" id="edit"><div class="pt">Markdown</div><textarea id="markdown-input" placeholder="Run the Pro Agent, or paste Markdown here…"></textarea></div>
-<div class="panel" id="prevp"><div class="pt">Answer sheet</div><div id="preview-wrap"><div class="pgb" id="pgb"></div><div id="preview"></div></div></div></div></main></div>
+<div class="panel" id="prevp"><div class="pt">Answer sheet</div><div class="xp"><button type="button" class="btn btn-ghost sm" data-x="pdf">PDF</button><button type="button" class="btn btn-ghost sm" data-x="doc">Word</button><button type="button" class="btn btn-ghost sm" data-x="md">Markdown</button><button type="button" class="btn btn-ghost sm" data-x="copy">Copy</button></div><div id="preview-wrap"><div class="pgb" id="pgb"></div><div id="preview"></div></div></div></div></main></div>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),md=$('markdown-input'),pv=$('preview'),wrap=$('preview-wrap');
 const F=['name','roll','class','year','group','section','college','subject','assign','date','faculty','femail'],LB={name:'Name',roll:'Roll No.',class:'Class',year:'Year',group:'Group',section:'Section',college:'College',subject:'Subject',assign:'Assignment',date:'Date',faculty:'Faculty'};
 const D=Object.fromEntries(F.map(k=>[k,$('d-'+k)])),KEY='asw-draft-v2';let seq=0,mode='sys',tm;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2200)};
-try{mermaid.initialize({startOnLoad:false,theme:'default',securityLevel:'strict'})}catch{}
+try{mermaid.initialize({startOnLoad:false,theme:'default',flowchart:{htmlLabels:false},securityLevel:'strict'})}catch{}
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function hl(root,names){const src='('+names.map(esc).join('|')+')',re=new RegExp(src,'gi'),t1=new RegExp(src,'i'),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];
 while(w.nextNode())ns.push(w.currentNode);
@@ -189,4 +189,4 @@ applyStyle();window.addEventListener('beforeunload',save);render();
 document.getElementById('b-theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'':'dark';d.dataset.theme=n;try{localStorage.setItem('asw-theme',n)}catch{}};
 document.getElementById('sidebar').addEventListener('click',e=>{const h=e.target.closest('.card>h2');if(h)h.parentElement.classList.toggle('collapsed')});
 if(innerWidth<=900)document.querySelectorAll('#sidebar .card').forEach(c=>{if(!c.querySelector('#pro-go'))c.classList.add('collapsed')});
-</script></body></html>
+</script><script src="assets/export.js"></script></body></html>
